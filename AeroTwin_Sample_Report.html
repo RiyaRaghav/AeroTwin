@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AeroTwin   /   Synthetic study   /   Sample report</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body,h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+body{color:#19334a;background:white;font:10.8pt/1.5 'Noto Sans','Noto Sans Devanagari',Arial,sans-serif}
+.hi{font:11.7pt/1.61 'Noto Sans','Noto Sans Devanagari',sans-serif}
+section{position:relative;width:210mm;height:296.8mm;padding:15mm 17mm 16mm;break-after:page}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#536a77;font-weight:600;font-size:9pt;letter-spacing:.2px}
+header{padding-bottom:8px;border-bottom:2px solid #157d78;margin-bottom:21px}
+header strong{font-size:15pt;letter-spacing:-.6px;color:#17384e}
+header b,h2,em{color:#087871}
+h1{font-weight:750;font-size:23pt;letter-spacing:-.55px;line-height:1.3;margin-bottom:10px;color:#102e47}
+.hi h1{letter-spacing:0;font-size:22pt}
+h2{font-size:13.4pt;line-height:1.36;margin:17px 0 7px}
+p{margin:0 0 8px}
+li{padding-left:6px;margin-bottom:7px}
+ol,ul{padding-left:23px} li::marker{color:#057572;font-weight:bold}
+em{font-style:normal;font-weight:bold}
+.intro{font-size:12.1pt;color:#36576a;line-height:1.53;margin-bottom:13px}
+.note{background:#eaf5f3;border-left:3px solid #0b837c;padding:11px 14px;margin:14px 0 0}
+.note p:last-child{margin:0}
+code,pre{font:9.4pt/1.5 'DejaVu Sans Mono',monospace;color:#0a656a}
+pre{padding:12px 14px;background:#eff4f6;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 10px}
+a{color:#006962}
+table{width:100%;border-collapse:collapse;font-size:10.1pt;line-height:1.45;margin:11px 0 12px}
+.hi table{font-size:10.9pt;line-height:1.56}
+td,th{text-align:left;padding:7px 9px;vertical-align:top;border-bottom:1px solid #d4e1e6}
+th{background:#183a52;color:white;font-weight:600}
+td:first-child{font-weight:600;color:#143951}
+tr:nth-child(odd) td{background:#f4f7f8}
+td code{font-size:9pt}
+figure{text-align:center;margin:10px 0 12px}
+img{width:100%;height:auto;display:block;margin:0 auto}
+figcaption,.small{font-size:9.1pt;color:#4c6170;line-height:1.5}
+figcaption{text-align:left;margin-top:5px}
+footer{position:absolute;left:17mm;right:17mm;bottom:10mm;border-top:1px solid #c7d6dc;padding-top:7px;font-size:8.4pt}
+.eq{padding:8px 13px;font-family:'Noto Sans',sans-serif;color:#183e59;background:#f0f6f8;font-weight:bold;font-size:11pt;line-height:1.65;margin:8px 0}
+.unit{white-space:nowrap}
+</style></head><body class="en"><section><header><strong>Aero<b>Twin</b></strong><span>Reference experiment  /  01   Problem and data</span></header><article>
+<h1>Estimating blade temperature from 12 sensors</h1>
+<p class="intro">A physics-informed neural network estimated thermal conductivity within 0.26% of its simulated value. The mean absolute temperature error was 0.62°C across 2,048 unseen space-time points.</p>
+<p><b>Research question.</b> Does adding the heat equation reduce error when the network has only 72 noisy measurements? A controlled synthetic experiment makes the exact temperature available for evaluation, including at locations that have no thermometer.</p>
+<figure><img src="../results/thermal_map.png" style="width:75%" alt="Figure 1. Predicted surface temperatures at three times. The maximum among 1,776 vertices falls from 834.4°C to 613.0°C at 5 s and 521.6°C at 10 s. All three views use the same colour scale."><figcaption>Figure 1. Predicted surface temperatures at three times. The maximum among 1,776 vertices falls from 834.4°C to 613.0°C at 5 s and 521.6°C at 10 s. All three views use the same colour scale.</figcaption></figure>
+<h2>Geometry and observations</h2>
+<p>The example mesh joins 37 cambered airfoil sections of 48 vertices each. The blade is 54 mm tall. Its chord tapers from 32 to 25 mm with 33° of twist. The model samples a free-space heat field inside and on this shape. The surface has no imposed heat-transfer boundary condition.</p>
+<p>Twelve simulated thermometers record temperature at 0.5, 1, 2.5, 5, 7.5 and 10 seconds. Independent Gaussian measurement noise has a standard deviation of 1°C. Input checks cover missing values, timestamps, duplicate observations and sensor position consistency.</p>
+<table><thead><tr><th style="width:16%">Readings</th><th>Missing</th><th>Minimum</th><th>Mean</th><th>Maximum</th><th>Std. dev.</th></tr></thead><tbody><tr><td>72</td><td>0</td><td>352.10°C</td><td>460.04°C</td><td>692.63°C</td><td>83.69°C</td></tr></tbody></table>
+<div class="note"><b>Scope.</b> The initial pulse and material properties are assumed. The low errors describe a matched synthetic problem. No field measurements, proprietary CAD or real turbine operating data enter this experiment.</div></article><footer><span>AeroTwin   /   Synthetic study   /   Sample report</span><span>01 / 04</span></footer></section><section><header><strong>Aero<b>Twin</b></strong><span>Reference experiment  /  02   Method and verification</span></header><article>
+<h1>How the heat equation constrains the model</h1>
+<p>The solid is homogeneous and isotropic. Its assumed density is 8,000 kg/m³ and specific heat is 500 J/(kg·K). The pulse starts at (−1.5, 1.1, 33) mm. Let X be displacement from the pulse centre divided by L = 0.02 m, τ = t / 10 s, and u = (T − 350°C) / 500°C.</p>
+<div class="eq">∂u/∂τ = β ∇²u &nbsp;&nbsp;&nbsp; β = [k / (ρ cₚ)] × (10 s) / L²<br>v = σ² + 2βτ &nbsp;&nbsp;&nbsp; σ = 0.44 &nbsp;&nbsp;&nbsp; r² = X₁² + X₂² + X₃²<br>u<sub>exact</sub> = (σ²/v)<sup>3/2</sup> exp[−r²/(2v)]</div>
+<p>Direct differentiation yields ∂u<sub>exact</sub>/∂τ = βu<sub>exact</sub>(r²/v² − 3/v) and ∇²u<sub>exact</sub> = u<sub>exact</sub>(r²/v² − 3/v). This verifies the analytic reference. The network itself is approximate and needs a separate residual audit.</p>
+<h2>Architecture and training</h2>
+<p>With q = r²/(2σ²), the model predicts exp(−q) + τ exp(−q/3) N(q/(1+q), 2τ−1). The first term enforces the initial condition. The second vanishes at the start and far from the pulse. The radial prior reduces the input to two features and limits the range of geometries and heat sources this model can represent.</p>
+<p>DeepXDE supplies a tanh network with two 32-unit hidden layers. PyTorch computes derivatives in all three scaled coordinates and time. The inverse model learns log k from an initial k of 8 W/(m·K). The simulated 16 W/(m·K) enters data generation and evaluation only.</p>
+<div class="eq">Loss = 20 × mean[(u − u<sub>sensor</sub>)²] + mean[(∂u/∂τ − β ∇²u)²]</div>
+<p>Each of 2,000 Adam updates samples 256 points from 8,192 candidates. L-BFGS then refines the fit for 120 iterations on 768 fixed points. The baseline uses the same seed, sensor data, network, initial condition and optimizer budgets with the PDE penalty removed.</p>
+<figure><img src="../results/training.png" style="width:88%" alt="Figure 2. The loss fluctuates with mini-batch sampling. L-BFGS refines the estimate to 15.959 W/(m·K)."><figcaption>Figure 2. The loss fluctuates with mini-batch sampling. L-BFGS refines the estimate to 15.959 W/(m·K).</figcaption></figure></article><footer><span>AeroTwin   /   Synthetic study   /   Sample report</span><span>02 / 04</span></footer></section><section><header><strong>Aero<b>Twin</b></strong><span>Reference experiment  /  03   Evaluation</span></header><article>
+<h1>Errors increase farther from sensors</h1>
+<p class="intro">On the full test set, the PDE penalty reduced MAE by 51.4%. The difference narrowed for the 188 points more than 10 mm from the nearest sensor.</p>
+<table><thead><tr><th style="width:30%">Distance to nearest sensor</th><th>Points</th><th>PINN MAE</th><th>Without PDE</th><th>RMS residual¹</th></tr></thead><tbody><tr><td>All test points</td><td>2,048</td><td>0.622°C</td><td>1.281°C</td><td>0.517°C/s</td></tr><tr><td>Over 5 mm</td><td>1,152</td><td>0.675°C</td><td>1.494°C</td><td>0.574°C/s</td></tr><tr><td>Over 8 mm</td><td>412</td><td>0.878°C</td><td>1.376°C</td><td>0.505°C/s</td></tr><tr><td>Over 10 mm</td><td>188</td><td>1.194°C</td><td>1.390°C</td><td>0.506°C/s</td></tr></tbody></table>
+<p class="small">¹ PINN residual at learned conductivity. The distance groups overlap. Each row uses a stricter threshold.</p>
+<figure><img src="../results/audit.png" style="width:96%" alt="Figure 3. Heat residuals at the estimated conductivity and signed temperature errors against the analytic solution. The largest absolute temperature error was 2.94°C."><figcaption>Figure 3. Heat residuals at the estimated conductivity and signed temperature errors against the analytic solution. The largest absolute temperature error was 2.94°C.</figcaption></figure>
+<h2>What the residual tells us</h2>
+<p>Temperature RMSE was 0.930°C with the PDE and 2.068°C without it. At the same true conductivity, RMS equation mismatch was 0.521°C/s for the PINN and 2.402°C/s for the baseline. At the learned conductivity, the largest absolute residual was 5.09°C/s. A finite test cannot prove exact compliance everywhere.</p>
+<p>The fitted k of 15.959 W/(m·K) implies a diffusivity of 3.990 × 10⁻⁶ m²/s. Knowing density and heat capacity is essential because only their combination with k enters the heat equation.</p>
+<div class="note"><b>Interpretation.</b> The stronger result here applies to one seed, one pulse shape and one noise level. Further tests should vary the sensor positions, measurement uncertainty, source shape and random seed.</div></article><footer><span>AeroTwin   /   Synthetic study   /   Sample report</span><span>03 / 04</span></footer></section><section><header><strong>Aero<b>Twin</b></strong><span>Reference experiment  /  04   Separate tests and limits</span></header><article>
+<h1>What the fluid benchmark measures</h1>
+<p>A separate 2D Taylor–Green vortex tests the incompressible Navier–Stokes equations and passive scalar transport on a periodic square. It has no coupling to the blade. The prescribed spatial modes are sin x cos y and −cos x sin y for velocity, (cos 2x + cos 2y)/4 for pressure, and sin x sin y for temperature.</p>
+<p>The model learns time amplitudes from continuity, both momentum equations and the energy residual. Kinematic viscosity is 0.08 and scalar diffusivity is 0.04 in dimensionless units. The numerical baseline solves the vorticity and scalar equations with an FFT Poisson solve, centred differences and 100 second-order Runge–Kutta steps.</p>
+<table><thead><tr><th style="width:43%">Method</th><th>Median time</th><th>Field RMSE</th></tr></thead><tbody><tr><td>Trained flow PINN</td><td>0.299 ms</td><td>0.0000646</td></tr><tr><td>Numerical CFD</td><td>25.268 ms</td><td>0.0001913</td></tr></tbody></table>
+<p class="small">Both return u, v and the passive scalar on the same 32 × 32 grid at dimensionless time 1. Measurements use five post-warm-up CPU runs. PINN training took 2.63 s separately. Known spatial modes favour this PINN. These timings cannot establish a speed advantage on a turbine.</p>
+<h2>Stress illustration and engineering limits</h2>
+<p>The optional axial calculation approximates the blade as a tapered bar fixed at both ends. It uses a stress-free temperature of 350°C, elastic modulus 150 GPa and linear thermal expansion 12 × 10⁻⁶ K⁻¹. A single axial force enforces zero net elongation, with stress equal to force divided by section area. These assumptions exclude 3D constraints, rotation, plasticity and bending.</p>
+<p>A real application would require verified material properties, measured loads, calibrated sensors, registered CAD, cooling boundary conditions, coupled flow and thermal analysis, structural modelling and independent checks against experimental or validated simulation data.</p>
+<h2>Reproduction and technical references</h2>
+<p class="small">Run <code>python aerotwin.py --out my_run</code> from the project directory after installing requirements. Seed 42, Python 3.12.16, CPU PyTorch 2.16.0, DeepXDE 1.15.1 and NumPy 2.3.5. See settings.json, metrics.json, distance_audit.csv and test_points.csv for the full record.</p>
+<ul class="small">
+<li><a href="https://deepxde.readthedocs.io/en/latest/demos/pinn_inverse/diffusion.1d.inverse.html">DeepXDE inverse diffusion tutorial</a> and <a href="https://docs.pytorch.org/docs/stable/generated/torch.autograd.grad.html">PyTorch gradient documentation</a></li>
+<li><a href="https://stanford.edu/~yamins/uploads/2/4/9/2/24920889/notes_on_stochastic_control.pdf#page=43">Stanford-hosted notes on the heat kernel, chapter 3</a></li>
+<li><a href="https://www.iist.ac.in/sites/default/files/2025-06/taylor_green.pdf">Indian Institute of Space Science and Technology, Taylor–Green vortex</a></li>
+</ul></article><footer><span>AeroTwin   /   Synthetic study   /   Sample report</span><span>04 / 04</span></footer></section></body></html>
