@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "steps": 2000,
+  "refine": 120,
+  "points": 8192,
+  "batch": 256,
+  "noise_C": 1.0,
+  "fixed_k": null,
+  "external_csv": false,
+  "custom_stl": false,
+  "flow": true,
+  "python": "3.12.16",
+  "torch": "2.16.0+cpu",
+  "deepxde": "1.15.1",
+  "numpy": "2.3.5",
+  "device": "cpu"
+}

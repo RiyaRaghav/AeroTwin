@@ -1,0 +1,39 @@
+{
+  "mode": "inverse",
+  "synthetic": true,
+  "device": "cpu",
+  "test_points": 2048,
+  "k_W_mK": 15.958847045898438,
+  "alpha_m2_s": 3.989711761474609e-06,
+  "training_seconds": 10.274034460999985,
+  "sensor_fit_mae_C": 0.742657851774847,
+  "pde_rms_C_s": 0.5168265104293823,
+  "pde_max_abs_C_s": 5.090905666351318,
+  "true_k_W_mK": 16.0,
+  "k_error_percent": 0.2572059631347656,
+  "mae_C": 0.6222270655272917,
+  "rmse_C": 0.9303392166594371,
+  "max_abs_error_C": 2.9391370229822087,
+  "baseline_mae_C": 1.2811781867227863,
+  "baseline_rmse_C": 2.0683451353634297,
+  "baseline_training_s": 1.0940765690000376,
+  "pde_at_true_k_rms_C_s": 0.5205747485160828,
+  "baseline_pde_at_true_k_rms_C_s": 2.402299165725708,
+  "flow": {
+    "grid": 32,
+    "flow_steps": 350,
+    "cfd_steps": 100,
+    "training_s": 2.6328072720000364,
+    "rms_mass_momentum_x_y_energy": [
+      2.2437816937781463e-08,
+      0.0006389316986314952,
+      0.0006187728140503168,
+      0.000270494056167081
+    ],
+    "pinn_ms": 0.29893999999330845,
+    "pinn_rmse": 6.455077476303682e-05,
+    "cfd_ms": 25.268001999961598,
+    "cfd_rmse": 0.00019131834588602842,
+    "device": "cpu"
+  }
+}
